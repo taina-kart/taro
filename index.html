@@ -302,11 +302,11 @@ body.light .mgdecor{display:none}
 @keyframes pulseG{0%,100%{box-shadow:0 6px 18px rgba(216,180,90,.25)}50%{box-shadow:0 6px 32px rgba(240,205,120,.6)}}
 .shead{color:var(--gold);font-weight:bold;letter-spacing:.06em;margin-bottom:8px}
 
-/* ===== Share menu ===== */
-.sharelist{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.shareitem{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--text);font:inherit;font-size:1rem;cursor:pointer;text-align:left;width:100%}
-.shareitem:hover{border-color:var(--gold)}
-.shareitem span{pointer-events:none}
+.share-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.share-item{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:16px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.share-item:hover{background:rgba(255,255,255,.12)}
+body.light .share-item{border-color:rgba(0,0,0,.14);background:rgba(0,0,0,.03)}
+body.light .share-item:hover{background:rgba(0,0,0,.08)}
 </style>
 </head>
 <body>
@@ -425,7 +425,24 @@ $("#bookSearch").addEventListener("input",bookRender);
 function renderJournal(){try{const j=JSON.parse(localStorage.getItem("taroJournal")||"[]");const l=$("#journalList");if(!j.length){l.innerHTML=`<div class="empty">Журнал пуст. Сохраните карту дня или расклад — и они появятся здесь.</div>`;$("#journalClear").classList.add("hidden");return;}l.innerHTML=j.map((e,i)=>`<div class="jitem"><div><div class="jhead">${esc(e.type==="day"?"Карта дня":e.type==="oracle"?"Оракул «да/нет»":"Расклад")} · ${esc(e.name||e.verdict||"")}</div><div class="jdate">${esc(e.date||"")}</div><div class="jcards">${e.cards?e.cards.map(esc).join(" · "):esc(e.hint||"")}</div></div><button class="jdel" data-i="${i}">✕</button></div>`).join("");$("#journalClear").classList.toggle("hidden",false);l.querySelectorAll(".jdel").forEach(b=>b.onclick=()=>{const j=JSON.parse(localStorage.getItem("taroJournal")||"[]");j.splice(parseInt(b.dataset.i),1);localStorage.setItem("taroJournal",JSON.stringify(j));renderJournal();});}catch(e){$("#journalList").innerHTML=`<div class="empty">Не удалось прочитать журнал</div>`;}}
 $("#journalClear").onclick=()=>{localStorage.removeItem("taroJournal");renderJournal();toast("Журнал очищен");};
 
-$("#shareBtn").onclick=()=>{const url="https://taina-kart.github.io/taro/";const txt="Гадание на Таро онлайн: карта дня, расклады, оракул «да или нет», карта рождения и справочник всех 78 карт.";const eu=encodeURIComponent(url),et=encodeURIComponent(txt),et2=encodeURIComponent("Тайна Карт — Таро онлайн");const items=[["✈️ Telegram","https://t.me/share/url?url="+eu+"&text="+et],["💬 WhatsApp","https://wa.me/?text="+et+"%20"+eu],["🅥 ВКонтакте","https://vk.com/share.php?url="+eu+"&title="+et2],["🟠 Одноклассники","https://connect.ok.ru/offer?url="+eu+"&title="+et2+"&description="+et],["MAX","https://max.ru/:share?text="+et+"%20"+eu],["✉️ Почта","mailto:?subject="+et2+"&body="+et+"%0A"+eu]];const sys=(navigator.share?"<button class=\"shareitem\" id=\"sysShare\"><span>📤 Системное меню</span></button>":"");$("#mcontent").innerHTML="<h2>Поделиться сайтом</h2><div class=\"sharelist\">"+items.map(it=>"<button class=\"shareitem\" data-u=\""+it[1]+"\"><span>"+it[0]+"</span></button>").join("")+sys+"<button class=\"shareitem\" id=\"copyLink\"><span>🔗 Скопировать ссылку</span></button></div>";$("#mcontent").querySelectorAll(".shareitem").forEach(b=>{b.onclick=()=>{$("#modal").classList.add("hidden");if(b.id==="sysShare"){navigator.share({title:"Тайна Карт — Таро онлайн",text:txt,url:url}).catch(()=>{});return;}if(b.id==="copyLink"){const done=()=>toast("Ссылка скопирована");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>{try{const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done();}catch(e2){toast("Скопируйте адрес из строки браузера");}});}else{try{const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done();}catch(e2){toast("Скопируйте адрес из строки браузера");}}return;}window.open(b.getAttribute("data-u"),"_blank","noopener");};});$("#modal").classList.remove("hidden");};
+$("#shareBtn").onclick=()=>{
+  const url="https://taina-kart.github.io/taro/";
+  const title="Тайна Карт — Таро онлайн";
+  const text="Гадание на Таро онлайн: карта дня, расклады, оракул «да или нет», карта рождения и справочник всех 78 карт.";
+  const u=encodeURIComponent(url),t=encodeURIComponent(text+" "+url),ti=encodeURIComponent(title);
+  let html='<h3>Поделиться сайтом</h3><div class="share-list">'
+   +'<a class="share-item" href="https://t.me/share/url?url='+u+'&text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">✈️ Telegram</a>'
+   +'<a class="share-item" href="https://wa.me/?text='+t+'" target="_blank" rel="noopener">💬 WhatsApp</a>'
+   +'<a class="share-item" href="https://vk.com/share.php?url='+u+'&title='+ti+'&description='+encodeURIComponent(text)+'" target="_blank" rel="noopener">🅥 ВКонтакте</a>'
+   +'<a class="share-item" href="https://connect.ok.ru/offer?url='+u+'&title='+ti+'&description='+encodeURIComponent(text)+'" target="_blank" rel="noopener">🟠 Одноклассники</a>'
+   +'<a class="share-item" href="https://max.ru/:share?text='+t+'" target="_blank" rel="noopener">M MAX</a>'
+   +'<a class="share-item" href="mailto:?subject='+ti+'&body='+encodeURIComponent(text+"\n\n"+url)+'">✉️ Почта</a>';
+  if(navigator.share) html+='<button class="share-item" id="sysShare">📤 Системное меню</button>';
+  html+='<button class="share-item" id="copyLink">🔗 Скопировать ссылку</button></div>';
+  $("#mcontent").innerHTML=html;$("#modal").classList.remove("hidden");
+  $("#copyLink").onclick=async()=>{try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);}else{throw 0;}toast("Ссылка скопирована");}catch(e){try{const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Ссылка скопирована");}catch(e2){toast("Скопируйте адрес из строки браузера");}}$("#modal").classList.add("hidden");};
+  const sys=$("#sysShare");if(sys)sys.onclick=async()=>{try{await navigator.share({title,text,url});}catch(e){}$("#modal").classList.add("hidden");};
+};
 $("#themeBtn").onclick=()=>{document.body.classList.toggle("light");const on=document.body.classList.contains("light");$("#themeBtn").textContent=on?"🌙":"☀️";try{sessionStorage.setItem("taroLight",on?"1":"0")}catch(e){}};
 try{if(sessionStorage.getItem("taroLight")==="1"){document.body.classList.add("light");$("#themeBtn").textContent="🌙";}}catch(e){}
 
