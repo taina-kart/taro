@@ -302,11 +302,7 @@ body.light .mgdecor{display:none}
 @keyframes pulseG{0%,100%{box-shadow:0 6px 18px rgba(216,180,90,.25)}50%{box-shadow:0 6px 32px rgba(240,205,120,.6)}}
 .shead{color:var(--gold);font-weight:bold;letter-spacing:.06em;margin-bottom:8px}
 
-.share-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.share-item{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:16px;text-decoration:none;cursor:pointer;box-sizing:border-box}
-.share-item:hover{background:rgba(255,255,255,.12)}
-body.light .share-item{border-color:rgba(0,0,0,.14);background:rgba(0,0,0,.03)}
-body.light .share-item:hover{background:rgba(0,0,0,.08)}
+.sharelist{display:flex;flex-direction:column;gap:10px;margin-top:14px}.shareitem{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-size:1rem;transition:border-color .2s}.shareitem:hover{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -319,7 +315,7 @@ body.light .share-item:hover{background:rgba(0,0,0,.08)}
 <main>
 <nav class="section-nav" id="sectionNav"></nav>
 
-<section id="day" class="panel"><h2>🔮 Карта дня</h2><p class="sub">Одна карта на сутки для всех — меняется в полночь. Фаза Луны задаёт общий фон дня.</p><button id="dayGoBtn" class="btn pulse" style="margin:14px 0">🔮 Гадать</button><div class="daywrap hidden" id="dayWrap"><div id="daySlot"></div><div class="dayinfo"><div class="moonline" id="moonInfo"></div><div id="dayHint"></div><button id="daySave" class="btn ghost">💾 Сохранить в журнал</button></div></div></section>
+<section id="day" class="panel"><h2>🔮 Карта дня</h2><p class="sub">Одна карта на сутки для всех — меняется в полночь. Настоящая фаза Луны на сегодня задаёт общий фон дня.</p><button id="dayGoBtn" class="btn pulse" style="margin:14px 0">🔮 Гадать</button><div class="daywrap hidden" id="dayWrap"><div id="daySlot"></div><div class="dayinfo"><div class="moonline" id="moonInfo"></div><div id="dayHint"></div><button id="daySave" class="btn ghost">💾 Сохранить в журнал</button></div></div></section>
 
 <section id="spreads" class="panel"><h2>🃏 Расклады</h2><p class="sub">Выберите расклад, задайте вопрос (можно пустым) и открывайте карты по одной. Перевёрнутая карта — «затруднённая» энергия той же темы.</p><div class="spreadpicker" id="spreadPicker"></div><div id="spreadInfo"></div><div class="qrow"><input type="text" id="question" placeholder="Ваш вопрос…"><button id="spGoBtn" class="btn pulse">🔮 Гадать</button></div><div class="note">Нажмите на карту — она откроется. Ещё раз — полное значение с учётом позиции.</div><div id="spreadArea" class="spreadarea"></div><div id="synthBox" class="synth hidden"></div></section>
 
@@ -379,7 +375,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
-function moonPhrase(){const ph=["🌑 Новолуние — время сеять намерения.","🌒 Растущая Луна — начинания набирают силу.","🌕 Полнолуние — всё видно ясно, чувства на пике.","🌘 Убывающая Луна — время отпускать и завершать."];return pick(ph);}
+function moonAgeFrac(d){const syn=29.530588853;let p=((d.getTime()-Date.UTC(2000,0,6,18,14,0))/86400000)%syn;if(p<0)p+=syn;return p/syn;}
+function moonIllum(p){return Math.round((1-Math.cos(2*Math.PI*p))/2*100);}
+function moonPhrase(){const p=moonAgeFrac(new Date()),i=Math.round(p*8)%8,ph=[["\u{1F311} Новолуние","время сеять намерения — самый тихий день цикла"],["\u{1F312} Молодая Луна","начинания набирают силу — сейте семена"],["\u{1F313} Первая четверть","пора решений: сопротивление — это опора"],["\u{1F314} Растущая Луна","энергия на подъёме — действуйте смело"],["\u{1F315} Полнолуние","всё видно ясно — чувства и события на пике"],["\u{1F316} Убывающая Луна","время отпускать лишнее"],["\u{1F317} Последняя четверть","подведите итоги и разберите плоды"],["\u{1F318} Старая Луна","тишина и завершения — готовьтесь к новому кругу"]];return ph[i][0]+" — "+ph[i][1]+" · освещено "+moonIllum(p)+"%";}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
 function saveJournal(entry){try{const j=JSON.parse(localStorage.getItem("taroJournal")||"[]");j.unshift(entry);if(j.length>200)j.length=200;localStorage.setItem("taroJournal",JSON.stringify(j));}catch(e){}}
 
@@ -425,24 +423,7 @@ $("#bookSearch").addEventListener("input",bookRender);
 function renderJournal(){try{const j=JSON.parse(localStorage.getItem("taroJournal")||"[]");const l=$("#journalList");if(!j.length){l.innerHTML=`<div class="empty">Журнал пуст. Сохраните карту дня или расклад — и они появятся здесь.</div>`;$("#journalClear").classList.add("hidden");return;}l.innerHTML=j.map((e,i)=>`<div class="jitem"><div><div class="jhead">${esc(e.type==="day"?"Карта дня":e.type==="oracle"?"Оракул «да/нет»":"Расклад")} · ${esc(e.name||e.verdict||"")}</div><div class="jdate">${esc(e.date||"")}</div><div class="jcards">${e.cards?e.cards.map(esc).join(" · "):esc(e.hint||"")}</div></div><button class="jdel" data-i="${i}">✕</button></div>`).join("");$("#journalClear").classList.toggle("hidden",false);l.querySelectorAll(".jdel").forEach(b=>b.onclick=()=>{const j=JSON.parse(localStorage.getItem("taroJournal")||"[]");j.splice(parseInt(b.dataset.i),1);localStorage.setItem("taroJournal",JSON.stringify(j));renderJournal();});}catch(e){$("#journalList").innerHTML=`<div class="empty">Не удалось прочитать журнал</div>`;}}
 $("#journalClear").onclick=()=>{localStorage.removeItem("taroJournal");renderJournal();toast("Журнал очищен");};
 
-$("#shareBtn").onclick=()=>{
-  const url="https://taina-kart.github.io/taro/";
-  const title="Тайна Карт — Таро онлайн";
-  const text="Гадание на Таро онлайн: карта дня, расклады, оракул «да или нет», карта рождения и справочник всех 78 карт.";
-  const u=encodeURIComponent(url),t=encodeURIComponent(text+" "+url),ti=encodeURIComponent(title);
-  let html='<h3>Поделиться сайтом</h3><div class="share-list">'
-   +'<a class="share-item" href="https://t.me/share/url?url='+u+'&text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">✈️ Telegram</a>'
-   +'<a class="share-item" href="https://wa.me/?text='+t+'" target="_blank" rel="noopener">💬 WhatsApp</a>'
-   +'<a class="share-item" href="https://vk.com/share.php?url='+u+'&title='+ti+'&description='+encodeURIComponent(text)+'" target="_blank" rel="noopener">🅥 ВКонтакте</a>'
-   +'<a class="share-item" href="https://connect.ok.ru/offer?url='+u+'&title='+ti+'&description='+encodeURIComponent(text)+'" target="_blank" rel="noopener">🟠 Одноклассники</a>'
-   +'<a class="share-item" href="https://max.ru/:share?text='+t+'" target="_blank" rel="noopener">M MAX</a>'
-   +'<a class="share-item" href="mailto:?subject='+ti+'&body='+encodeURIComponent(text+"\n\n"+url)+'">✉️ Почта</a>';
-  if(navigator.share) html+='<button class="share-item" id="sysShare">📤 Системное меню</button>';
-  html+='<button class="share-item" id="copyLink">🔗 Скопировать ссылку</button></div>';
-  $("#mcontent").innerHTML=html;$("#modal").classList.remove("hidden");
-  $("#copyLink").onclick=async()=>{try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);}else{throw 0;}toast("Ссылка скопирована");}catch(e){try{const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Ссылка скопирована");}catch(e2){toast("Скопируйте адрес из строки браузера");}}$("#modal").classList.add("hidden");};
-  const sys=$("#sysShare");if(sys)sys.onclick=async()=>{try{await navigator.share({title,text,url});}catch(e){}$("#modal").classList.add("hidden");};
-};
+$("#shareBtn").onclick=()=>{const data={title:"Тайна Карт — Таро онлайн",text:"Гадание на Таро онлайн: карта дня, расклады, оракул «да или нет», карта рождения и справочник всех 78 карт.",url:"https://taina-kart.github.io/taro/"};const u=encodeURIComponent(data.url),tt=encodeURIComponent(data.text),d=encodeURIComponent(data.title);let items=`<div class="sharelist"><a class="shareitem" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${tt}">✈️ Telegram</a><a class="shareitem" target="_blank" rel="noopener" href="https://wa.me/?text=${tt}%20${u}">💬 WhatsApp</a><a class="shareitem" target="_blank" rel="noopener" href="https://vk.com/share.php?url=${u}&title=${d}">🅥 ВКонтакте</a><a class="shareitem" target="_blank" rel="noopener" href="https://connect.ok.ru/offer?url=${u}&title=${d}&description=${tt}">🟠 Одноклассники</a><a class="shareitem" target="_blank" rel="noopener" href="https://max.ru/:share?text=${tt}%20${u}">🅜 MAX</a><a class="shareitem" href="mailto:?subject=${d}&body=${tt}%0A${u}">✉️ Почта</a>`;if(navigator.share)items+=`<a class="shareitem" id="sysShare" href="#">📤 Системное меню</a>`;items+=`<a class="shareitem" id="copyLink" href="#">🔗 Скопировать ссылку</a></div>`;$("#mcontent").innerHTML=`<h3>📤 Поделиться сайтом</h3>`+items;if(navigator.share)$("#sysShare").onclick=async()=>{$("#modal").classList.add("hidden");try{await navigator.share(data);}catch(e){}};$("#copyLink").onclick=async()=>{$("#modal").classList.add("hidden");try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(data.url);toast("Ссылка скопирована");return;}throw 0;}catch(e){try{const ta=document.createElement("textarea");ta.value=data.url;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Ссылка скопирована");}catch(e2){toast("Скопируйте адрес из строки браузера");}}};$("#modal").classList.remove("hidden");};
 $("#themeBtn").onclick=()=>{document.body.classList.toggle("light");const on=document.body.classList.contains("light");$("#themeBtn").textContent=on?"🌙":"☀️";try{sessionStorage.setItem("taroLight",on?"1":"0")}catch(e){}};
 try{if(sessionStorage.getItem("taroLight")==="1"){document.body.classList.add("light");$("#themeBtn").textContent="🌙";}}catch(e){}
 
