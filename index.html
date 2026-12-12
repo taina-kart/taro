@@ -211,46 +211,32 @@ body:not(.light) .modal{background:rgba(24,9,0,.8)}
 .mgdecor{position:fixed;bottom:14px;z-index:5;pointer-events:none;opacity:0;transition:opacity .8s}
 .mgdecor.show{opacity:1}
 body.light .mgdecor{display:none}
-/* Хрустальный шар — правый нижний угол, крупный, прозрачный, голубой */
+/* Галактика со звёздами — правый нижний угол */
 .mgball{right:10px}
-.mgball .sphere{position:relative;width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle at 34% 30%,rgba(190,235,255,.5),rgba(120,190,235,.22) 42%,rgba(60,120,180,.14) 68%,rgba(30,70,120,.2));
-  box-shadow:0 0 40px 12px rgba(110,190,255,.28),inset 0 0 34px rgba(180,230,255,.4),inset -10px -14px 30px rgba(20,60,110,.35);
-  border:1px solid rgba(190,235,255,.45);
+.mgball .galaxy{position:relative;width:190px;height:190px;border-radius:50%;
   animation:ballFloat 7s ease-in-out infinite}
-.mgball .sphere::before{content:"";position:absolute;left:20%;top:14%;width:34%;height:20%;border-radius:50%;
-  background:rgba(255,255,255,.55);filter:blur(7px);transform:rotate(-18deg)}
-.mgball .fl{position:absolute;inset:14%;border-radius:50%;overflow:hidden;
-  animation:hueTurn 110s linear infinite}
-.mgball .flow{position:absolute;border-radius:50%;filter:blur(10px)}
-.mgball .f1{width:120%;height:120%;left:-30%;top:-25%;
-  background:radial-gradient(circle,rgba(120,205,255,.34),rgba(120,205,255,0) 62%);
-  animation:flowA 13s ease-in-out infinite alternate}
-.mgball .f2{width:105%;height:105%;left:-12%;top:8%;
-  background:radial-gradient(circle,rgba(165,145,255,.28),rgba(165,145,255,0) 60%);
-  animation:flowB 17s ease-in-out infinite}
-.mgball .f3{width:115%;height:100%;left:-20%;top:35%;
-  background:radial-gradient(circle,rgba(95,235,215,.26),rgba(95,235,215,0) 58%);
-  animation:flowC 15s ease-in-out infinite}
-.mgball .f4{width:110%;height:110%;left:-22%;top:-18%;
-  background:radial-gradient(circle,rgba(255,150,205,.22),rgba(255,150,205,0) 58%);
-  animation:flowD 19s ease-in-out infinite alternate}
-.mgball .f5{width:95%;height:95%;left:-2%;top:5%;
-  background:radial-gradient(circle,rgba(255,205,120,.2),rgba(255,205,120,0) 60%);
-  animation:flowE 21s ease-in-out infinite}
-.mgball .spark{position:absolute;left:46%;top:44%;width:9px;height:9px;border-radius:50%;
-  background:#dff4ff;box-shadow:0 0 12px 5px rgba(160,225,255,.65);
-  animation:sparkPulse 3.4s ease-in-out infinite}
-.mgball .halo{position:absolute;inset:-26%;border-radius:50%;
-  background:radial-gradient(circle,rgba(120,200,255,.22),rgba(120,200,255,0) 65%);
-  animation:haloPulse 5.2s ease-in-out infinite}
-.mgball .stand{margin:-8px auto 0;width:118px;height:26px;
-  background:linear-gradient(180deg,rgba(64,52,22,.42),rgba(36,28,10,.48));
-  border:1px solid rgba(212,175,90,.4);border-radius:6px 6px 12px 12px;
-  box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.mgball .stand::before{content:"";display:block;margin:0 auto;width:64px;height:9px;
-  background:linear-gradient(180deg,rgba(140,115,50,.85),rgba(70,55,20,.9));
-  border-radius:0 0 8px 8px;border:1px solid rgba(212,175,90,.4);border-top:none}
+.mgball .galaxy::before{content:"";position:absolute;inset:-34%;border-radius:50%;
+  background:radial-gradient(circle,rgba(150,110,255,.2),rgba(90,60,200,.09) 45%,rgba(60,30,140,0) 72%);
+  animation:galPulse 5.5s ease-in-out infinite}
+.mgball .gdisc{position:absolute;inset:0;border-radius:50%;filter:blur(3px);
+  background:radial-gradient(circle at 50% 50%,rgba(255,240,215,.8) 0%,rgba(228,196,255,.46) 9%,rgba(160,120,255,.32) 20%,rgba(90,70,200,.2) 34%,rgba(50,40,130,.1) 52%,rgba(20,15,60,0) 72%)}
+.mgball .garms{position:absolute;inset:0;border-radius:50%;filter:blur(7px);opacity:.85;
+  background:conic-gradient(from 0deg at 50% 50%,rgba(190,150,255,.36) 0deg,rgba(140,110,255,0) 55deg,rgba(120,150,255,.28) 110deg,rgba(120,110,255,0) 165deg,rgba(255,160,230,.24) 225deg,rgba(160,130,255,0) 280deg,rgba(190,150,255,.32) 360deg);
+  animation:galaxySpin 17s linear infinite}
+.mgball .garms2{position:absolute;inset:12%;border-radius:50%;filter:blur(9px);
+  background:conic-gradient(from 60deg at 50% 50%,rgba(255,220,170,.2) 0deg,rgba(255,220,170,0) 70deg,rgba(200,160,255,.22) 150deg,rgba(200,160,255,0) 240deg,rgba(255,220,170,.16) 330deg,rgba(255,220,170,.08) 360deg);
+  animation:galaxySpin 23s linear infinite}
+.mgball .gcore{position:absolute;left:50%;top:50%;width:22%;height:22%;margin:-11% 0 0 -11%;border-radius:50%;
+  background:radial-gradient(circle,#fff8e6 0%,#ffe9b8 35%,rgba(255,210,150,.5) 60%,rgba(255,200,140,0) 100%);
+  box-shadow:0 0 26px 10px rgba(255,225,170,.5),0 0 60px 26px rgba(180,140,255,.32);
+  animation:galCore 4.5s ease-in-out infinite}
+.mgball .gstars{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;
+  box-shadow:-12.6px -15.2px 2px 0px #ffe3b8,0.9px 27.8px 2px 0px #ffffff,-35.8px -72.1px 2px 0px #ffffff,-17.0px -10.9px 2px 0px #ffffff,10.4px 52.3px 2px 0px #ffffff,-63.1px -25.6px 2px 0px #bcd8ff,-32.1px -9.3px 2px 0px #fff6de,-13.9px 77.6px 2px 0px #cfe4ff,-13.4px -39.6px 2px 0px #cfe4ff,15.4px 69.8px 2px 0px #ffffff,20.7px 13.6px 2px 0px #ffe3b8,-59.2px -45.2px 2px 0px #bcd8ff,-25.9px 6.7px 2px 0px #d9c2ff,33.9px 18.3px 2px 0px #bcd8ff,-57.6px -53.1px 2px 0px #fff6de,8.1px 21.4px 2px 0px #bcd8ff,5.3px 37.9px 2px 0px #ffffff,48.3px -62.1px 2px 0px #d9c2ff,-10.9px 61.5px 2px 0px #ffe3b8,22.4px 36.6px 2px 0px #bcd8ff,-8.9px 83.1px 2px 0px #bcd8ff,56.3px 27.1px 2px 0px #fff6de,-3.8px -29.2px 2px 0px #d9c2ff,-10.3px 82.1px 2px 0px #bcd8ff,-61.7px -23.1px 2px 0px #ffffff,2.7px 20.1px 2px 0px #ffe3b8,-18.4px 13.2px 2px 0px #fff6de,28.5px -28.1px 2px 0px #bcd8ff,-79.9px 0.4px 2px 0px #bcd8ff,-35.3px 9.3px 2px 0px #cfe4ff,-1.8px -55.7px 2px 0px #bcd8ff,-69.7px -41.0px 2px 0px #d9c2ff,-56.8px 67.0px 2px 0px #cfe4ff,-24.3px -1.5px 2px 0px #ffffff,18.4px -22.0px 2px 0px #cfe4ff,12.4px -45.9px 2px 0px #ffffff,-44.7px 39.6px 2px 0px #d9c2ff,-84.5px -15.6px 2px 0px #ffffff,-11.0px -23.6px 2px 0px #fff6de,0.4px -71.8px 2px 0px #ffe3b8,37.0px 31.2px 2px 0px #d9c2ff,68.5px 1.4px 2px 0px #bcd8ff,-4.5px 52.9px 2px 0px #cfe4ff,-25.4px -1.2px 2px 0px #bcd8ff,-18.8px 59.8px 2px 0px #fff6de,13.9px 41.9px 2px 0px #cfe4ff,-70.3px -17.8px 2px 0px #fff6de,52.2px -29.4px 2px 0px #d9c2ff,82.4px 10.1px 2px 0px #ffe3b8,2.3px 34.8px 2px 0px #fff6de,22.7px -7.9px 2px 0px #d9c2ff,34.8px -79.1px 2px 0px #fff6de,2.7px -26.9px 2px 0px #d9c2ff,27.9px -9.7px 2px 0px #fff6de,33.1px -34.2px 2px 0px #cfe4ff,63.9px -30.6px 2px 0px #bcd8ff,12.0px 38.0px 2px 0px #bcd8ff,-28.6px -39.4px 2px 0px #fff6de,-33.7px 10.6px 2px 0px #ffffff,-31.1px 50.3px 2px 0px #cfe4ff,-15.7px -9.8px 2px 0px #bcd8ff,-23.1px -25.0px 2px 0px #ffffff,14.6px -17.7px 2px 0px #cfe4ff,-9.3px 51.1px 2px 0px #fff6de,56.3px 61.7px 2px 0px #fff6de,-31.1px -16.1px 2px 0px #d9c2ff,11.1px -29.3px 2px 0px #ffffff,-23.2px -36.0px 2px 0px #d9c2ff,-67.6px 14.2px 2px 0px #bcd8ff,-36.0px -52.0px 2px 0px #ffffff,-34.2px 24.0px 2px 0px #ffffff,0.3px 31.3px 2px 0px #d9c2ff;
+  animation:galaxySpin 31s linear infinite}
+.mgball .gtwink{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  box-shadow:22.5px 27.3px 4px 1px #d9c2ff,0.1px 81.2px 4px 1px #d9c2ff,27.5px -72.0px 4px 1px #ffffff,81.6px 26.9px 4px 1px #ffffff,79.9px -15.8px 4px 1px #cfe4ff,27.2px 46.8px 4px 1px #cfe4ff,52.7px -60.1px 4px 1px #cfe4ff,-61.7px 58.6px 4px 1px #ffe3b8,65.1px -32.4px 4px 1px #ffe3b8,-73.8px 38.8px 4px 1px #fff6de,-28.5px -46.1px 4px 1px #cfe4ff,-24.3px 80.5px 4px 1px #fff6de,-2.5px -27.7px 4px 1px #ffe3b8,56.4px 21.2px 4px 1px #fff6de,49.8px -27.6px 4px 1px #ffffff,28.1px -7.1px 4px 1px #cfe4ff;
+  animation:galaxySpin 31s linear infinite,starTwinkle 2.8s ease-in-out infinite}
+
 /* Свеча — левый нижний угол */
 .mgcandle{left:12px}
 .mgcandle .stick{position:relative;width:64px;height:150px}
@@ -279,19 +265,14 @@ body.light .mgdecor{display:none}
   background:linear-gradient(180deg,rgba(140,115,50,.5),rgba(70,55,20,.55));
   border:1px solid rgba(212,175,90,.35);border-radius:4px 4px 2px 2px}
 @keyframes ballFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes flowA{0%{transform:translate(-6%,-4%) scale(1)}50%{transform:translate(10%,6%) scale(1.18)}100%{transform:translate(-2%,12%) scale(.94)}}
-@keyframes flowB{0%{transform:translate(6%,8%) rotate(0deg) scale(.96)}50%{transform:translate(-10%,-6%) rotate(140deg) scale(1.14)}100%{transform:translate(4%,-12%) rotate(320deg) scale(1.02)}}
-@keyframes flowC{0%{transform:translate(0,26%) scale(.9)}55%{transform:translate(-8%,-14%) scale(1.22)}100%{transform:translate(6%,4%) scale(1)}}
-@keyframes flowD{0%{transform:translate(-10%,6%) scale(1.05)}50%{transform:translate(12%,-8%) scale(.92)}100%{transform:translate(-4%,14%) scale(1.12)}}
-@keyframes flowE{0%{transform:translate(8%,2%) scale(1.1)}50%{transform:translate(-12%,10%) scale(.88)}100%{transform:translate(2%,-10%) scale(1.08)}}
-@keyframes hueTurn{to{filter:hue-rotate(360deg)}}
-@keyframes sparkPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-@keyframes haloPulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes galaxySpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes starTwinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes galPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+@keyframes galCore{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
 @keyframes flameSway{0%,100%{transform:rotate(-4deg) scaleY(1)}30%{transform:rotate(5deg) scaleY(1.12)}55%{transform:rotate(-7deg) scaleY(.92)}80%{transform:rotate(3deg) scaleY(1.06)}}
 @keyframes glowPulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
 @media(max-width:640px){
-  .mgball .sphere{width:120px;height:120px}
-  .mgball .stand{width:80px;height:18px}
+  .mgball{transform:scale(.63);transform-origin:bottom right}
   .mgcandle .stick{transform:scale(.62);transform-origin:bottom left}
   .top{flex-wrap:wrap}
   #topNav{order:3;width:100%;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:10px;justify-content:flex-start;scrollbar-width:none;-ms-overflow-style:none}
@@ -616,7 +597,7 @@ function moon(cx,cy,rr){
   draw();
 })();
 (function decor(){
-  const BALL='<div class="mgdecor mgball"><div class="sphere"><div class="halo"></div><div class="fl"><div class="flow f1"></div><div class="flow f2"></div><div class="flow f3"></div><div class="flow f4"></div><div class="flow f5"></div></div><div class="spark"></div></div><div class="stand"></div></div>';
+  const BALL='<div class="mgdecor mgball"><div class="galaxy"><div class="gdisc"></div><div class="garms"></div><div class="garms2"></div><div class="gstars"></div><div class="gtwink"></div><div class="gcore"></div></div></div>';
   const CANDLE='<div class="mgdecor mgcandle"><div class="stick"><div class="glow"></div><div class="flame"></div><div class="wbody"></div><div class="holder"></div></div></div>';
   document.querySelectorAll(".panel").forEach(pn=>{
     pn.insertAdjacentHTML("beforeend",BALL+CANDLE);
